@@ -164,6 +164,23 @@ export function App() {
     }
   };
 
+  const handleSetOneSided = async (printer: Printer, enabled: boolean) => {
+    const setting = printer.one_sided;
+    if (!setting) return;
+    setPrinters((prev) =>
+      prev.map((p) => (p.name === printer.name ? { ...p, one_sided: { ...setting, enabled } } : p))
+    );
+    try {
+      await api.setPrinterOptions(printer.name, { Duplex: enabled ? 'None' : setting.two_sided_choice });
+      showToast(`"${printer.name}" now prints ${enabled ? '1-sided' : '2-sided'} by default`);
+      await fetchData(false);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to change 2-sided printing';
+      showToast(msg, 'error');
+      await fetchData(false);
+    }
+  };
+
   const handlePurgePrinter = async (name: string) => {
     try {
       await api.purgePrinter(name);
@@ -473,6 +490,7 @@ export function App() {
                 onPause={handlePausePrinter}
                 onResume={handleResumePrinter}
                 onSetDefault={handleSetDefaultPrinter}
+                onSetOneSided={handleSetOneSided}
                 onPurge={handlePurgePrinter}
                 onConfigure={(p, tab) => {
                   setConfigModalPrinter(p);

@@ -13,6 +13,12 @@ export interface Printer {
   alerts?: string[];
   arch_readiness?: ArchReadiness;
   diagnostic?: DiagnosticInfo;
+  one_sided?: OneSidedSetting;
+}
+
+export interface OneSidedSetting {
+  enabled: boolean;
+  two_sided_choice: string;
 }
 
 export interface DiagnosticInfo {

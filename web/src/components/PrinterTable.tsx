@@ -23,6 +23,7 @@ interface PrinterTableProps {
   onPause: (name: string) => Promise<void>;
   onResume: (name: string) => Promise<void>;
   onSetDefault: (name: string) => Promise<void>;
+  onSetOneSided: (printer: Printer, enabled: boolean) => Promise<void>;
   onPurge: (name: string) => Promise<void>;
   onConfigure: (printer: Printer, tab?: ConfigModalTab) => void;
   onDelete: (printer: Printer) => void;
@@ -36,6 +37,7 @@ export const PrinterTable: React.FC<PrinterTableProps> = ({
   onPause,
   onResume,
   onSetDefault,
+  onSetOneSided,
   onPurge,
   onConfigure,
   onDelete,
@@ -107,6 +109,15 @@ export const PrinterTable: React.FC<PrinterTableProps> = ({
     setActionLoading(printer.name);
     try {
       await onSetDefault(printer.name);
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleOneSided = async (printer: Printer, enabled: boolean) => {
+    setActionLoading(printer.name);
+    try {
+      await onSetOneSided(printer, enabled);
     } finally {
       setActionLoading(null);
     }
@@ -387,6 +398,22 @@ export const PrinterTable: React.FC<PrinterTableProps> = ({
                       {/* Actions Column: Always visible */}
                       <td className="py-2.5 px-4 sm:px-5 text-right whitespace-nowrap align-top">
                         <div className="inline-flex items-center space-x-2">
+                          {printer.one_sided && (
+                            <label
+                              className="inline-flex items-center gap-1.5 h-8 px-2 rounded-md text-[13px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 cursor-pointer select-none"
+                              title="Print 1-sided by default. People can still choose 2-sided in the print dialog."
+                            >
+                              <input
+                                type="checkbox"
+                                className="w-4 h-4 accent-blue-600 cursor-pointer disabled:cursor-wait"
+                                checked={printer.one_sided.enabled}
+                                disabled={actionLoading === printer.name}
+                                onChange={(e) => handleOneSided(printer, e.target.checked)}
+                                aria-label={`Print 1-sided by default on ${printer.name}`}
+                              />
+                              <span>1-sided</span>
+                            </label>
+                          )}
                           {/* Inline Pause / Resume Toggle */}
                           <button
                             type="button"

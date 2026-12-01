@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01
+
+### 1-sided checkbox on the printer list
+
+- Each queue whose driver has a 2-sided (Duplex) option shows a **1-sided** checkbox in the Actions column. Ticking it makes 1-sided the queue's default; unticking it sets the default back to 2-sided. People can still choose 2-sided in the print dialog. Queues without a Duplex option show no checkbox.
+- The checkbox saves through `PUT /api/v1/printers/{name}/options` with `Duplex=None`, the same `lpadmin -o` path as Printer Settings. Unticking restores `DuplexNoTumble` (long-edge), or the driver's only 2-sided choice.
+- The printer list reads each queue's state from its PPD in `/etc/cups/ppd` (`*DefaultDuplex`), not from `lpoptions`, so the list stays fast on Macs with many queues. Each printer in `GET /api/v1/printers` has `one_sided` (`enabled`, `two_sided_choice`), left out for queues without a Duplex option.
+
 ## 2026-11-23
 
 ### Optional SNMP hardware check

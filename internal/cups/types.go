@@ -18,6 +18,15 @@ type Printer struct {
 	Alerts          []string        `json:"alerts,omitempty"`
 	ArchReadiness   *ArchReadiness  `json:"arch_readiness,omitempty"`
 	Diagnostic      *DiagnosticInfo `json:"diagnostic,omitempty"`
+	OneSided        *OneSidedSetting `json:"one_sided,omitempty"`
+}
+
+// OneSidedSetting reports whether a queue's default is one-sided printing.
+// It is nil for queues whose driver has no 2-sided (Duplex) option.
+// TwoSidedChoice is the Duplex value that turns 2-sided printing back on.
+type OneSidedSetting struct {
+	Enabled        bool   `json:"enabled"`
+	TwoSidedChoice string `json:"two_sided_choice"`
 }
 
 // DiagnosticInfo provides plain-English translation and actionable remedies for CUPS errors.

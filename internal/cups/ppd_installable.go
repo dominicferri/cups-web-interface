@@ -33,6 +33,8 @@ type PPDSummary struct {
 	// ChoiceLabels holds the readable label of every choice of every UI
 	// option, e.g. ChoiceLabels["StapleJob"]["PrinterS"] = "Use Printer Setting".
 	ChoiceLabels map[string]map[string]string
+	// Defaults holds every *Default<Option> value, e.g. Defaults["Duplex"] = "None".
+	Defaults map[string]string
 }
 
 // ChoiceLabel returns the PPD's label for an option's choice, or "".
@@ -231,6 +233,7 @@ func ParsePPDSummary(data []byte) *PPDSummary {
 			opt.Choices[j].IsDefault = opt.Choices[j].Name == opt.Default
 		}
 	}
+	s.Defaults = defaults
 	return s
 }
 

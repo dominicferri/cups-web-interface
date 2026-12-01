@@ -623,6 +623,9 @@ func (m *MockAdapter) GetPrinters() ([]Printer, error) {
 		if cp.State == "stopped" || cp.State == "error" || cp.StateMessage != "" {
 			cp.Diagnostic = ClassifyError(cp.StateMessage)
 		}
+		if opts, ok := m.options[cp.Name]; ok {
+			cp.OneSided = OneSidedFromOptions(opts)
+		}
 		result = append(result, cp)
 	}
 

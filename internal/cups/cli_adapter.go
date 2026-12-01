@@ -181,6 +181,11 @@ func (a *CLIAdapter) fetchPrinters() ([]Printer, error) {
 		if p.State == "stopped" || p.State == "error" || p.StateMessage != "" {
 			p.Diagnostic = ClassifyError(p.StateMessage)
 		}
+		if path := FindPPDFile(p.Name); path != "" && !p.IsClass {
+			if data, err := readLimited(path); err == nil {
+				p.OneSided = OneSidedFromPPD(ParsePPDSummary(data))
+			}
+		}
 		result = append(result, *p)
 	}
 	sort.Slice(result, func(i, j int) bool {
