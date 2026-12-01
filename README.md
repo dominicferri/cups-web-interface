@@ -1,5 +1,7 @@
 # CUPS webui
 
+<img src="./assets/logo.png" alt="CUPS webui logo: a browser window showing a printer" width="96" height="96">
+
 **Web interface for CUPS**: a single-binary replacement for the CUPS web interface (`localhost:631`) that macOS 27 removed.
 
 ![The CUPS webui dashboard in mock mode, showing the summary strip and the printers and queues table](./docs/screenshot.png)
@@ -55,7 +57,7 @@ To skip step 3, clear the flag in Terminal before the first run:
 xattr -dr com.apple.quarantine /path/to/the/folder
 ```
 
-The installer stops with a message when another program already uses `127.0.0.1:6310`. The file shows the PaperCut icon after its first run. Git and zip downloads do not keep Finder icons, so the installer puts the icon back from `assets/papercut-logo.png`.
+The installer stops with a message when another program already uses `127.0.0.1:6310`. The file shows the CUPS webui logo after its first run. Git and zip downloads do not keep Finder icons, so the installer puts the icon back from `assets/logo.png`.
 
 ### From Terminal
 

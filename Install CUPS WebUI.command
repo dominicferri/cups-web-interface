@@ -16,7 +16,7 @@ fail() {
 
 # A Finder icon lives in the resource fork, which git and zip downloads drop, so put it back.
 osascript -l JavaScript -e 'ObjC.import("AppKit"); function run(a) { $.NSWorkspace.sharedWorkspace.setIconForFileOptions($.NSImage.alloc.initWithContentsOfFile(a[0]), a[1], 0) }' \
-  "$PWD/assets/papercut-logo.png" "$PWD/$(basename "$0")" >/dev/null 2>&1
+  "$PWD/assets/logo.png" "$PWD/$(basename "$0")" >/dev/null 2>&1
 
 # The binary is not notarized. Gatekeeper refuses to run it while the download flag is set.
 xattr -d com.apple.quarantine "$BIN" 2>/dev/null

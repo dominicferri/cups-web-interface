@@ -2,6 +2,10 @@
 
 ## 2026-12-01
 
+### New logo
+
+- The app has its own logo: a browser window showing a printer, on a blue rounded square. The source is `assets/logo.svg`; `assets/logo.png` (512 px) is the installer's Finder icon, and the same SVG is the web app's favicon and header mark. The installer no longer uses `assets/papercut-logo.png`.
+
 ### 1-sided checkbox on the printer list
 
 - Each queue whose driver has a 2-sided (Duplex) option shows a **1-sided** checkbox in the Actions column. Ticking it makes 1-sided the queue's default; unticking it sets the default back to 2-sided. People can still choose 2-sided in the print dialog. Queues without a Duplex option show no checkbox.
